@@ -1,0 +1,270 @@
+{
+  "creators": [
+    {
+      "creatorId": "c03",
+      "name": "Studio c03",
+      "platform": "TikTok",
+      "region": "SG",
+      "language": "en",
+      "skinTone": "all",
+      "gender": "female",
+      "followers": 15000,
+      "avgViews": 4000,
+      "hasContact": true,
+      "resolvedEmail": "same@example.test"
+    },
+    {
+      "creatorId": "c01",
+      "name": "Studio c01",
+      "platform": "TikTok",
+      "region": "SG",
+      "language": "en",
+      "skinTone": "all",
+      "gender": "female",
+      "followers": 15000,
+      "avgViews": 4000,
+      "hasContact": true,
+      "resolvedEmail": "same@example.test"
+    },
+    {
+      "creatorId": "c02",
+      "name": "Studio c02",
+      "platform": "TikTok",
+      "region": "SG",
+      "language": "en",
+      "skinTone": "all",
+      "gender": "female",
+      "followers": 15000,
+      "avgViews": 4000,
+      "hasContact": true,
+      "resolvedEmail": null
+    },
+    {
+      "creatorId": "c04",
+      "name": "Studio c04",
+      "platform": "TikTok",
+      "region": "SG",
+      "language": "en",
+      "skinTone": "all",
+      "gender": "female",
+      "followers": 15000,
+      "avgViews": 4000,
+      "hasContact": false,
+      "resolvedEmail": "other@example.test"
+    },
+    {
+      "creatorId": "c05",
+      "name": "Studio c05",
+      "platform": "TikTok",
+      "region": "SG",
+      "language": "en",
+      "skinTone": "all",
+      "gender": "female",
+      "followers": 15000,
+      "avgViews": 4000,
+      "hasContact": true,
+      "resolvedEmail": "existing@example.test"
+    },
+    {
+      "creatorId": "c06",
+      "name": "Studio c06",
+      "platform": "Instagram",
+      "region": "SG",
+      "language": "en",
+      "skinTone": "all",
+      "gender": "female",
+      "followers": 15000,
+      "avgViews": 4000,
+      "hasContact": true,
+      "resolvedEmail": "paid@example.test"
+    },
+    {
+      "creatorId": "broken"
+    },
+    "{invalid json"
+  ],
+  "projects": [
+    {
+      "projectId": "p01",
+      "expired": false,
+      "queuedOrSentCreatorIds": [
+        "c05"
+      ]
+    },
+    {
+      "projectId": "p02",
+      "expired": true,
+      "queuedOrSentCreatorIds": []
+    }
+  ],
+  "threads": [
+    {
+      "threadId": "t01",
+      "deliverables": [
+        "video",
+        "story"
+      ],
+      "editEnabled": true
+    },
+    {
+      "threadId": "t02",
+      "deliverables": [
+        "video"
+      ],
+      "editEnabled": false
+    }
+  ],
+  "requests": [
+    {
+      "tool": "screen_creators",
+      "params": {
+        "region": "SG",
+        "followerMin": 10000
+      }
+    },
+    {
+      "tool": "plan_invite_batch",
+      "params": {
+        "projectId": "p01",
+        "creatorIds": [
+          "c01",
+          "c02",
+          "c03",
+          "c01",
+          "c05"
+        ]
+      }
+    },
+    {
+      "tool": "plan_invite_batch",
+      "params": {
+        "projectId": "p02",
+        "creatorIds": [
+          "c01"
+        ]
+      }
+    },
+    {
+      "tool": "draft_negotiation",
+      "params": {
+        "threadId": "t01",
+        "negotiationItems": [
+          {
+            "amount": 100
+          },
+          {
+            "amount": 50
+          }
+        ]
+      }
+    },
+    {
+      "tool": "draft_negotiation",
+      "params": {
+        "threadId": "t01",
+        "negotiationItems": [
+          {
+            "amount": 100
+          }
+        ]
+      }
+    },
+    {
+      "tool": "draft_negotiation",
+      "params": {
+        "threadId": "t02",
+        "negotiationItems": [
+          {
+            "amount": 100
+          }
+        ]
+      }
+    },
+    {
+      "tool": "screen_creators",
+      "params": {},
+      "mockError": {
+        "status": 429,
+        "retryAfter": 60
+      }
+    },
+    {
+      "tool": "screen_creators",
+      "params": {},
+      "mockError": {
+        "status": 401
+      }
+    },
+    {
+      "tool": "plan_invite_batch",
+      "params": {
+        "projectId": "p01",
+        "creatorIds": [
+          "c01"
+        ],
+        "email": "forbidden@example.test"
+      }
+    },
+    {
+      "tool": "screen_creators",
+      "params": {},
+      "mockError": {
+        "status": 403
+      }
+    },
+    {
+      "tool": "screen_creators",
+      "params": {
+        "mode": "keyword",
+        "aiQuery": "c03"
+      }
+    },
+    {
+      "tool": "draft_negotiation",
+      "params": {
+        "threadId": "t01"
+      }
+    }
+  ],
+  "invitationResults": [
+    {
+      "creatorId": "c01",
+      "projectId": "p01",
+      "status": "queued"
+    },
+    {
+      "creatorId": "c02",
+      "projectId": "p01",
+      "status": "skipped",
+      "reason": "no_email"
+    },
+    {
+      "creatorId": "c03",
+      "projectId": "p01",
+      "status": "duplicate",
+      "reason": "duplicate_email"
+    },
+    {
+      "creatorId": "c07",
+      "projectId": "p01",
+      "status": "failed",
+      "reason": "drain_budget_exceeded"
+    },
+    {
+      "creatorId": "c08",
+      "projectId": "p01",
+      "status": "failed",
+      "reason": "provider_error"
+    },
+    "{\"malformed\":",
+    {
+      "creatorId": "c09",
+      "projectId": "p01"
+    },
+    {
+      "creatorId": "c10",
+      "projectId": "p01",
+      "status": "queued"
+    }
+  ]
+}
