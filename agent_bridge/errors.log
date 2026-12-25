@@ -1,0 +1,9 @@
+creators/行7 | INVALID_OR_MISSING_FIELD | missing field: hasContact
+creators/行8 | JSON_PARSE | JSON 解析失败
+请求/行7 | HTTP_429 | 429; Retry-After=60s
+请求/行8 | HTTP_AUTH | HTTP 401
+请求/行9 | HTTP_AUTH | HTTP 403
+请求/行10 | HTTP_AUTH | HTTP 403
+请求/行12 | INVALID_OR_MISSING_FIELD | missing field: negotiationItems
+invitationResults/行6 | JSON_PARSE | JSON 解析失败
+invitationResults/行7 | INVALID_OR_MISSING_FIELD | missing field: status
